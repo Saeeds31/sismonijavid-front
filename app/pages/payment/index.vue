@@ -130,10 +130,8 @@
               <button type="button" aria-label="انتخاب درگاه زرین‌پال" class="jb-gateway-card"
                 :class="{ 'is-selected': selected === 2 }" @click="selected = 2">
                 <span class="jb-gateway-logo">
-                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                      d="M12 2l9 5v10l-9 5-9-5V7l9-5z" />
-                  </svg>
+                  <img width="48" height="48" class="rounded-full" src="/images/ziballogo.webp"
+                    alt="پرداخت  نقدی با  درگاه زیبال سیسمونی جاوید" />
                 </span>
                 <span class="jb-gateway-name">درگاه زیبال</span>
                 <span class="jb-gateway-sub-name">پرداخت نقدی</span>
@@ -146,11 +144,26 @@
               <button type="button" aria-label="انتخاب درگاه ترب پی" class="jb-gateway-card"
                 :class="{ 'is-selected': selected === 3 }" @click="selected = 3">
                 <span class="jb-gateway-logo">
-                  <img width="48" height="48" class="rounded-full" src="/images/torobpaylogo.webp" alt="پرداخت چهار قسطه با ترب پی سیسمونی جاوید" />
+                  <img width="48" height="48" class="rounded-full" src="/images/torobpaylogo.webp"
+                    alt="پرداخت چهار قسطه با ترب پی سیسمونی جاوید" />
                 </span>
                 <span class="jb-gateway-name">ترب پی</span>
                 <span class="jb-gateway-sub-name">پرداخت 4 قسطه </span>
                 <span v-if="selected === 3" class="jb-gateway-check">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
+                  </svg>
+                </span>
+              </button>
+              <button type="button" aria-label="انتخاب درگاه دیجی پی" class="jb-gateway-card"
+                :class="{ 'is-selected': selected === 4 }" @click="selected = 4">
+                <span class="jb-gateway-logo">
+                  <img width="48" height="48" class="rounded-full" src="/images/digipay.webp"
+                    alt="پرداخت چهار قسطه با دیجی پی سیسمونی جاوید" />
+                </span>
+                <span class="jb-gateway-name">دیجی پی</span>
+                <span class="jb-gateway-sub-name">پرداخت 4 قسطه </span>
+                <span v-if="selected === 4" class="jb-gateway-check">
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
                   </svg>
@@ -749,6 +762,7 @@ const getSelectedGateway = () => {
     1: 'parsian',
     2: 'zibal',
     3: 'torobpay',
+    4: 'digipay',
   };
   return gatewayMap[selected.value] || 'parsian';
 };
@@ -1090,13 +1104,11 @@ useHead({
   width: 34px;
   height: 34px;
   border-radius: 10px;
-  background: linear-gradient(135deg, #ffeaf2, #ffe0eb);
   color: var(--jb-fuchsia);
   transition: all 0.3s ease;
 }
 
 .jb-gateway-card.is-selected .jb-gateway-logo {
-  background: rgba(255, 255, 255, 0.2);
   color: #fff;
 }
 
@@ -1106,13 +1118,15 @@ useHead({
   text-align: center;
   color: var(--jb-text);
 }
+
 .jb-gateway-sub-name {
   font-size: 0.78rem;
   font-weight: 800;
   text-align: center;
   color: var(--jb-text);
 }
-.jb-gateway-card.is-selected .jb-gateway-name ,
+
+.jb-gateway-card.is-selected .jb-gateway-name,
 .jb-gateway-card.is-selected .jb-gateway-sub-name {
   color: #fff;
 }
