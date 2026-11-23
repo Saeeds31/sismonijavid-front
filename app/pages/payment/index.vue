@@ -140,7 +140,8 @@
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
                   </svg>
                 </span>
-              </button>
+              </button>.
+
               <button type="button" aria-label="انتخاب درگاه ترب پی" class="jb-gateway-card"
                 :class="{ 'is-selected': selected === 3 }" @click="selected = 3">
                 <span class="jb-gateway-logo">
@@ -573,13 +574,14 @@ async function handleCardTransferOrder() {
   }
 
   isProcessing.value = true;
-
+  const torobClid = useCookie('torob_clid')
   try {
     const payload = {
       address_id: selectedAddress.value.id,
       shipping_id: selectedShippingMethod.value.id,
       payment_method: 'card_transfer',
       coupon_code: couponCode.value.trim() || "",
+      torob_clid: torobClid.value || null
     };
 
     const response = await $api.post("/front/card-transfer/order", payload);
@@ -784,12 +786,13 @@ async function handlePayment() {
   }
 
   isProcessing.value = true;
-
+  const torobClid = useCookie('torob_clid')
   try {
     const payload = {
       address_id: selectedAddress.value.id,
       gateway: getSelectedGateway(),
       user_note: user_note.value,
+      torob_clid: torobClid.value || null,
       shipping_id: selectedShippingMethod.value.id,
       payment_method: paymentMethod.value === "wallet" ? "wallet" : "online",
       coupon_code: couponCode.value.trim() || "", // همیشه ارسال میشه، حتی اگه خالی باشه
