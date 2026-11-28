@@ -53,7 +53,12 @@
           {{ getStatusText(orderData?.status) }}
         </span>
       </div>
-
+      <div class="jb-status-item">
+        <span class="jb-status-label">کد رهگیری سفارش</span>
+        <span class="jb-status-badge">
+          {{ orderData?.shipping_tracking_code }}
+        </span>
+      </div>
       <div class="jb-status-item">
         <span class="jb-status-label">وضعیت پرداخت</span>
         <span class="jb-status-badge" :class="getPaymentStatusClass(orderData?.payment_status)">
