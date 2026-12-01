@@ -446,7 +446,16 @@
                 }}
               </span>
             </div>
-
+            <div v-if="gatewayCommission > 0" class="jb-summary-line jb-line-commission">
+              <span class="jb-summary-label">
+                هزینه درگاه {{ gatewayChannelName }}
+                <span class="jb-summary-coupon">({{ gatewayCommissionPercent }}٪)</span>:
+              </span>
+              <span class="jb-summary-value">
+                + {{ gatewayCommission.toLocaleString("fa-IR") }}
+                <span class="jb-summary-unit">تومان</span>
+              </span>
+            </div>
             <div class="jb-summary-divider"></div>
 
             <div class="jb-summary-line jb-line-total">
@@ -500,7 +509,7 @@
   </div>
 </template>
 <script setup>
-import { ref, computed, onMounted } from "vue";
+import { ref, computed, onMounted, watch } from "vue";
 import { useApi } from "@/composables/api/useApi";
 import { toast } from "vue3-toastify";
 
@@ -683,10 +692,8 @@ const fetchCheckoutSummary = async () => {
       coupon_code: couponCode.value || "",
       reservation_order_id:
         selectedReservation.value?.order_id || null,
-      // payment_method
-      // reservation_type
-      // parent_order_id
-      // gateway
+      gateway: getSelectedGateway(),
+
     });
 
     checkoutSummary.value = response.data || response;
@@ -697,11 +704,26 @@ const fetchCheckoutSummary = async () => {
     }
   } catch (err) {
     console.error("❌ Failed to fetch checkout summary:", err);
+    if (err.response?.status === 422) {
+      toast.error(err.response.data?.message || 'درگاه انتخابی در دسترس نیست');
+      if (selected.value !== 2) {
+        selected.value = 2;
+      }
+    }
   } finally {
     isFetchingSummary.value = false;
   }
 };
-
+watch(selected, () => {
+  if (paymentMethod.value === 'online') {
+    fetchCheckoutSummary();
+  }
+});
+watch(paymentMethod, (newVal) => {
+  if (newVal === 'online' && selected.value) {
+    fetchCheckoutSummary();
+  }
+});
 // محاسبه قیمت‌ها - از API اگر موجود باشه، وگرنه از localStorage
 const subtotal = computed(() => {
   if (checkoutSummary.value?.summary?.subtotal !== undefined) {
@@ -740,6 +762,9 @@ const apiCouponDiscount = computed(() => {
 });
 
 const total = computed(() => {
+  if (checkoutSummary.value?.summary?.payable_with_commission !== undefined) {
+    return checkoutSummary.value.summary.payable_with_commission;
+  }
   if (checkoutSummary.value?.summary?.payable_amount !== undefined) {
     return checkoutSummary.value.summary.payable_amount;
   }
@@ -757,7 +782,15 @@ const selectedShippingMethod = computed(() => {
 const wallet = computed(() => {
   return checkoutSummary.value?.wallet || null;
 });
-
+const gatewayCommission = computed(() => {
+  return checkoutSummary.value?.summary?.gateway_commission || 0;
+});
+const gatewayCommissionPercent = computed(() => {
+  return checkoutSummary.value?.summary?.gateway_commission_percent || 0;
+});
+const gatewayChannelName = computed(() => {
+  return checkoutSummary.value?.gateway_channel?.name || '';
+});
 // وقتی می‌خواهید درگاه را ارسال کنید
 const getSelectedGateway = () => {
   const gatewayMap = {
@@ -1682,5 +1715,9 @@ useHead({
   .jb-reservation-grid.is-three {
     grid-template-columns: 1fr;
   }
+}
+
+.jb-line-commission .jb-summary-value {
+  color: #d97706;
 }
 </style>

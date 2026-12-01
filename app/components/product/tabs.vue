@@ -30,8 +30,6 @@ const props = defineProps({
   productId: { type: [String, Number], required: true },
 });
 
-console.log("🔵 tabs.vue setup, productId:", props.productId, typeof props.productId);
-
 const { getSimilarProducts } = useApi();
 const { data: similarData } = await useAsyncData(
   () => `similar-products-${props.productId}`,

@@ -191,7 +191,6 @@ function handlerLastPosition() {
       behavior: 'smooth'
     });
     let btn = document.getElementById(`buttonHomeCategory${localStorage.getItem("activeTab")}`)
-    console.log(btn, `buttonHomeCategory${localStorage.getItem("activeTab")}`);
 
     if (btn) {
       btn.click()
@@ -205,7 +204,6 @@ function handlerLastPosition() {
 let timer;
 onMounted(() => {
   timer = setInterval(() => {
-    console.log("home", home.value);
     if (home.value) {
       setTimeout(() => {
         handlerLastPosition();

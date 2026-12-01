@@ -8,7 +8,6 @@ const productId = computed(() => route.params.id);
 const productStore = useProductStore();
 const wishlistData = ref(null);
 const commentsData = ref(null);
-console.log('PARAM:', route.params.id)
 
 const { data: productData, error: productError, refresh } = useAsyncData(
   () => `product-detail-${productId.value}`,

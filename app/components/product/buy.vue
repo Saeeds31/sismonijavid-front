@@ -114,7 +114,6 @@ const handleAddToCart = async () => {
     const result = await addToCart(props.variantId, props.quantity, productData);
     emit("cart-updated");
   } catch (error) {
-    console.log(error);
     cartStore.addToCartMessage =
       error.response.data.message || "خطا در افزودن به سبد خرید";
     setTimeout(() => {
