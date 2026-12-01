@@ -58,7 +58,9 @@ const { loadPageWithBase } = usePageLoading();
 const route = useRoute();
 const router = useRouter();
 const config = useRuntimeConfig();
+const requestUrl = useRequestURL();        // ✅ اینجا sync و در setup
 const siteUrl = config.public.siteUrl   // از nuxt.config تعریف کن
+const origin = requestUrl.origin;           // ✅ مقدار ثابت
 
 // ✅ مقدار امن برای آدرس تصاویر (قبل از هر await)
 const siteImageUrl = config.public.siteImageUrl || "https://your-default-domain.com";
@@ -141,7 +143,7 @@ const pageDescription = computed(() =>
 
 const canonicalUrl = computed(() => {
   const path = route.path.replace(/\/$/, "");
-  return `${siteUrl}${path}`;
+  return `${origin}${path}`;
 });
 
 const breadcrumbItems = computed(() => {
@@ -195,7 +197,7 @@ useHead({
       rel: "canonical",
       href: () =>
         currentPage.value > 1
-          ? `${useRequestURL().origin}${route.path.replace(/\/$/, "")}`
+          ? `${origin}${route.path.replace(/\/$/, "")}`
           : canonicalUrl.value,
     },
   ],
@@ -209,15 +211,12 @@ useHead({
           "@type": "ListItem",
           position: index + 1,
           name: item.label,
-          item: item.href
-            ? `${useRequestURL().origin}${item.href}`
-            : undefined,
+          item: item.href ? `${origin}${item.href}` : undefined,
         })),
       }),
     },
   ],
 });
-
 // توابع و watch ها
 async function applyFilters(dataSended) {
   const query = {};
