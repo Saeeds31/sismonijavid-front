@@ -207,6 +207,7 @@ export const useApi = () => {
       address_id: data.address_id,
       shipping_id: data.shipping_id,
       coupon_code: data.coupon_code || "",
+      gateway: data.gateway || "",
       reservation_order_id: data.reservation_order_id || "",
     });
     return res.data;
