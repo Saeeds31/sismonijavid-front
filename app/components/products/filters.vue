@@ -8,7 +8,8 @@
       </h3>
       <button class="jb-filter-collapse-btn" :class="{ 'is-open': !collapsed }">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+            d="M19 9l-7 7-7-7" />
         </svg>
       </button>
     </div>
@@ -16,33 +17,23 @@
     <!-- لیست -->
     <transition name="jb-collapse">
       <div v-show="!collapsed" class="jb-filter-box-body">
-        <label
+        <CategoryNode
           v-for="item in categories"
           :key="item.id"
-          class="jb-cat-item"
-          :class="{ 'is-checked': localSelectedCategories.includes(item.id) }"
-        >
-          <span class="jb-cat-item-title">{{ item.title }}</span>
-          <span class="jb-cat-checkbox">
-            <input
-              type="checkbox"
-              :value="item.id"
-              v-model="localSelectedCategories"
-            />
-            <span class="jb-cat-checkmark">
-              <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" d="M5 13l4 4L19 7" />
-              </svg>
-            </span>
-          </span>
-        </label>
+          :item="item"
+          :selected="localSelectedCategories"
+          :selected-path="selectedPath"
+          :level="0"
+          @update:selected="localSelectedCategories = $event"
+        />
       </div>
     </transition>
   </div>
 </template>
 
 <script setup>
-import { ref, watch } from "vue";
+import { ref, computed, watch } from "vue";
+import CategoryNode from "./CategoryNode.vue";
 
 const props = defineProps({
   selectedCategories: { type: Array, default: () => [] },
@@ -53,9 +44,40 @@ const emit = defineEmits(["update:selectedCategories"]);
 const collapsed = ref(false);
 const localSelectedCategories = ref([...props.selectedCategories]);
 
-watch(localSelectedCategories, (val) => emit("update:selectedCategories", val));
-watch(() => props.selectedCategories, (val) => {
-  localSelectedCategories.value = [...val];
+watch(localSelectedCategories, (val) =>
+  emit("update:selectedCategories", val)
+);
+watch(
+  () => props.selectedCategories,
+  (val) => {
+    localSelectedCategories.value = [...val];
+  }
+);
+
+const selectedPath = computed(() => {
+  const selected = new Set(localSelectedCategories.value);
+  const path = new Set();
+
+  const walk = (nodes, ancestors) => {
+    let anySelected = false;
+    for (const node of nodes) {
+      const isSelected = selected.has(node.id);
+      let childHasSelected = false;
+      if (node.children?.length) {
+        childHasSelected = walk(node.children, [...ancestors, node.id]);
+      }
+      const hasSelectedDescendant = isSelected || childHasSelected;
+      if (hasSelectedDescendant) {
+        anySelected = true;
+        if (node.children?.length) path.add(node.id);
+        ancestors.forEach((a) => path.add(a));
+      }
+    }
+    return anySelected;
+  };
+
+  walk(props.categories, []);
+  return path;
 });
 </script>
 
@@ -190,7 +212,7 @@ watch(() => props.selectedCategories, (val) => {
   transition: all 0.2s ease;
 }
 
-.jb-cat-checkbox input:checked + .jb-cat-checkmark {
+.jb-cat-checkbox input:checked+.jb-cat-checkmark {
   background: linear-gradient(135deg, var(--jb-pink-500), var(--jb-fuchsia));
   border-color: transparent;
   color: #fff;

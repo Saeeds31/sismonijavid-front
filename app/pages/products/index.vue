@@ -6,14 +6,14 @@
     <section class="flex flex-col lg:flex-row gap-6 mt-0 md:mt-10">
       <!-- سایدبار فیلتر -->
       <ProductsAside class="hidden lg:block" v-model:selectedCategories="filters.categories"
-        v-model:selectedWeight="filters.weights" v-model:onlyAvailable="filters.inStock"
+        v-model:selectedWeight="filters.attribute_value_ids" v-model:onlyAvailable="filters.inStock"
         v-model:priceRange="filters.priceRange" v-model:query="filters.search" @apply-filter="applyFilters" />
 
       <!-- نمایش محصولات -->
       <div class="flex-1">
         <ProductsSort class="hidden lg:block" v-model="sortBy" />
         <ProductsFilterMobile class="lg:hidden" v-model:selectedCategories="filters.categories"
-          v-model:selectedWeight="filters.weights" v-model:onlyAvailable="filters.inStock"
+          v-model:selectedWeight="filters.attribute_value_ids" v-model:onlyAvailable="filters.inStock"
           v-model:priceRange="filters.priceRange" v-model:query="filters.search" v-model:sortBy="sortBy"
           @apply-filter="applyFilters" />
 
@@ -91,12 +91,13 @@ const { fetchWishlist } = useWishlist();
 const { loadPageWithBase } = usePageLoading();
 const route = useRoute();
 const router = useRouter();
-
+const toNumberArray = (v) =>
+  v ? String(v).split(",").filter(Boolean).map(Number) : [];
 // state فیلترها
 const filters = ref({
   search: route.query.search || "",
-  categories: route.query.category_ids ? route.query.category_ids.split(',') : [],
-  weights: [],
+  categories: toNumberArray(route.query.category_ids),
+  attribute_value_ids: toNumberArray(route.query.attribute_value_ids),
   inStock: route.query.in_stock === "1",
   priceRange: [
     route.query.min_price ? Number(route.query.min_price) : '',
@@ -114,8 +115,8 @@ const apiParams = computed(() => ({
   min_price: filters.value.priceRange[0] || undefined,
   max_price: filters.value.priceRange[1] || undefined,
   category_ids: filters.value.categories ? filters.value.categories.join(",") : undefined,
-  weight: filters.value.weights.length
-    ? filters.value.weights.join(",")
+  attribute_value_ids: filters.value.attribute_value_ids.length
+    ? filters.value.attribute_value_ids.join(",")
     : undefined,
   sort_by: sortBy.value || undefined,
   page: currentPage.value || undefined,
@@ -181,8 +182,8 @@ async function applyFilters() {
   if (apiParams.value.max_price) query.max_price = apiParams.value.max_price;
   if (apiParams.value.category_ids)
     query.category_ids = apiParams.value.category_ids;
-  if (filters.value.weights.length)
-    query.weight = filters.value.weights.join(",");
+  if (filters.value.attribute_value_ids.length)
+    query.attribute_value_ids = filters.value.attribute_value_ids.join(",");
   if (sortBy.value && sortBy.value !== "newest")
     query.sort_by = sortBy.value;
 
@@ -217,8 +218,8 @@ watch(
     filters.value.categories = newQuery.category_id
       ? [Number(newQuery.category_id)]
       : [];
-    filters.value.weights = newQuery.weight
-      ? newQuery.weight.split(",").map(Number)
+    filters.value.attribute_value_ids = newQuery.attribute_value_ids
+      ? newQuery.attribute_value_ids.split(",").map(Number)
       : [];
     filters.value.priceRange = [
       newQuery.min_price ? Number(newQuery.min_price) : 0,
