@@ -133,8 +133,8 @@ const product = computed(() => {
     video: core.video,
     description: core.description,
     price: core.price,
-    meta_title:core.meta_title,
-    meta_description:core.meta_description,
+    meta_title: core.meta_title,
+    meta_description: core.meta_description,
     final_price: core.final_price,
     // 🔹 اصلاح: بر اساس موجودی واقعی تنوع‌ها
     inStock: !isCompletelyOutOfStock.value,
@@ -291,7 +291,7 @@ useSeoMeta({
 
 // ============ Structured Data (JSON-LD) ============
 useHead({
-    link: [
+  link: [
     { rel: 'canonical', href: canonicalUrl },
   ],
   script: [
@@ -394,8 +394,8 @@ useHead({
       { label: product?.title || 'محصول', href: `/product/${productId}` },
     ]" />
     <div v-if="product" class="t-0">
-      <section class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-start">
-        <ProductImage :images="product.images" :video="product.video" :thumbnails="product.images" />
+      <section class="grid grid-cols-1 lg:grid-cols-[3fr_4fr_2fr] gap-8 lg:gap-16 items-start">
+        <ProductImage  class="min-w-[280px]" :images="product.images" :video="product.video" :thumbnails="product.images" />
 
         <div class="flex flex-col justify-start gap-6 h-full">
           <div id="info" class="space-y-6 lg:space-y-8">
@@ -415,6 +415,8 @@ useHead({
             @wishlist-updated="handleWishlistUpdated" @show-weight-error="handleShowWeightError"
             @cart-updated="handleCartUpdated" />
         </div>
+        <ProductInstallmentPayments :price="currentPrice" />
+
       </section>
       <ProductTabs class="mt-16 lg:mt-24" :specifications="specifications" :description="product.description"
         :comments="commentsData" :productId="product.id" />

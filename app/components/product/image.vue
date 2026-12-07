@@ -143,35 +143,17 @@ const allowHoverZoom = computed(() => isDesktop.value);
 <template>
   <div class="jb-product-gallery">
     <!-- اسلایدر اصلی -->
-    <Swiper
-      @swiper="setMainSwiper"
-      :modules="[Thumbs]"
-      :thumbs="{ swiper: thumbsSwiper }"
-      :loop="true"
-      class="jb-main-swiper"
-    >
+    <Swiper @swiper="setMainSwiper" :modules="[Thumbs]" :thumbs="{ swiper: thumbsSwiper }" :loop="true"
+      class="jb-main-swiper">
       <SwiperSlide v-for="(image, index) in images" :key="index">
-        <figure
-          class="jb-main-slide"
-          :class="{ 'jb-zoom-active': hoverActive && allowHoverZoom }"
-          @mouseenter="handleMouseEnter"
-          @mousemove="handleMouseMove"
-          @mouseleave="handleMouseLeave"
-        >
-          <img
-            :src="$getImageUrl(image)"
-            alt="تصویر محصول"
-            class="jb-main-img"
+        <figure class="jb-main-slide" :class="{ 'jb-zoom-active': hoverActive && allowHoverZoom }"
+          @mouseenter="handleMouseEnter" @mousemove="handleMouseMove" @mouseleave="handleMouseLeave">
+          <img :src="$getImageUrl(image)" alt="تصویر محصول" class="jb-main-img"
             :style="allowHoverZoom ? zoomImageStyle : {}"
-            :class="{ 'jb-main-img-zooming': hoverActive && allowHoverZoom }"
-            @click="openZoom(index)"
-          />
+            :class="{ 'jb-main-img-zooming': hoverActive && allowHoverZoom }" @click="openZoom(index)" />
 
           <!-- آیکون ذره‌بین (فقط دسکتاپ، قبل از هاور) -->
-          <span
-            v-if="allowHoverZoom && !hoverActive"
-            class="jb-zoom-hint"
-          >
+          <span v-if="allowHoverZoom && !hoverActive" class="jb-zoom-hint">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"
                 d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" />
@@ -179,14 +161,12 @@ const allowHoverZoom = computed(() => isDesktop.value);
           </span>
 
           <!-- دکمه پلی ویدیو -->
-          <button
-            v-if="index === 0 && video && !hoverActive"
-            @click.stop="showVideo = true"
-            class="jb-video-play-btn"
-            aria-label="پخش ویدیو"
-          >
+          <button v-if="index === 0 && video && !hoverActive" @click.stop="showVideo = true" class="jb-video-play-btn"
+            aria-label="پخش ویدیو">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-              <path d="M21.4086 9.35258C23.5305 10.5065 23.5305 13.4935 21.4086 14.6474L8.59662 21.6145C6.53435 22.736 4 21.2763 4 18.9671L4 5.0329C4 2.72368 6.53435 1.26402 8.59661 2.38548L21.4086 9.35258Z" fill="currentColor" />
+              <path
+                d="M21.4086 9.35258C23.5305 10.5065 23.5305 13.4935 21.4086 14.6474L8.59662 21.6145C6.53435 22.736 4 21.2763 4 18.9671L4 5.0329C4 2.72368 6.53435 1.26402 8.59661 2.38548L21.4086 9.35258Z"
+                fill="currentColor" />
             </svg>
           </button>
         </figure>
@@ -228,12 +208,7 @@ const allowHoverZoom = computed(() => isDesktop.value);
           </svg>
         </button>
 
-        <img
-          :src="$getImageUrl(images[currentZoomIndex])"
-          alt="تصویر زوم شده"
-          class="jb-zoom-img"
-          @click="closeZoom"
-        />
+        <img :src="$getImageUrl(images[currentZoomIndex])" alt="تصویر زوم شده" class="jb-zoom-img" @click="closeZoom" />
 
         <div class="jb-zoom-counter">
           {{ currentZoomIndex + 1 }} / {{ images.length }}
@@ -249,22 +224,13 @@ const allowHoverZoom = computed(() => isDesktop.value);
         </svg>
       </button>
 
-      <Swiper
-        @swiper="setThumbsSwiper"
-        :slides-per-view="2"
-        :space-between="16"
-        :free-mode="true"
-        :watch-slides-progress="true"
-        :loop="true"
-        :modules="[FreeMode, Thumbs]"
-        class="jb-thumbs-swiper"
-        :breakpoints="{
+      <Swiper @swiper="setThumbsSwiper" :slides-per-view="2" :space-between="16" :free-mode="true"
+        :watch-slides-progress="true" :loop="true" :modules="[FreeMode, Thumbs]" class="jb-thumbs-swiper" :breakpoints="{
           480: { slidesPerView: 3, spaceBetween: 10 },
           768: { slidesPerView: 4, spaceBetween: 12 },
           1024: { slidesPerView: 4, spaceBetween: 14 },
           1280: { slidesPerView: 4, spaceBetween: 16 },
-        }"
-      >
+        }">
         <SwiperSlide v-for="(thumb, index) in thumbnails" :key="index" class="jb-thumb-slide">
           <figure class="jb-thumb-figure">
             <img :src="$getImageUrl(thumb)" class="jb-thumb-img" />
@@ -303,9 +269,9 @@ const allowHoverZoom = computed(() => isDesktop.value);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 32px;
   position: relative;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 3 / 4;
+  padding: 20px;
   overflow: hidden;
   transition: box-shadow 0.3s ease;
 }
@@ -319,10 +285,10 @@ const allowHoverZoom = computed(() => isDesktop.value);
 .jb-main-img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
   cursor: zoom-in;
   transition: transform 0.15s ease-out;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 3 / 4;
+  object-fit: contain;
   border-radius: 16px;
   will-change: transform;
 }
@@ -362,10 +328,13 @@ const allowHoverZoom = computed(() => isDesktop.value);
 }
 
 @keyframes jbHintPulse {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: scale(1);
     opacity: 0.95;
   }
+
   50% {
     transform: scale(1.08);
     opacity: 1;
@@ -405,9 +374,12 @@ const allowHoverZoom = computed(() => isDesktop.value);
 }
 
 @keyframes jbPulse {
-  0%, 100% {
+
+  0%,
+  100% {
     box-shadow: 0 10px 25px rgba(214, 51, 132, 0.5), 0 0 0 0 rgba(214, 51, 132, 0.4);
   }
+
   50% {
     box-shadow: 0 10px 25px rgba(214, 51, 132, 0.5), 0 0 0 18px rgba(214, 51, 132, 0);
   }
@@ -585,8 +557,13 @@ const allowHoverZoom = computed(() => isDesktop.value);
   transform: translateY(-50%) scale(1.08);
 }
 
-.jb-zoom-prev { left: 20px; }
-.jb-zoom-next { right: 20px; }
+.jb-zoom-prev {
+  left: 20px;
+}
+
+.jb-zoom-next {
+  right: 20px;
+}
 
 .jb-zoom-counter {
   position: absolute;
@@ -604,20 +581,46 @@ const allowHoverZoom = computed(() => isDesktop.value);
 
 /* ===== ریسپانسیو ===== */
 @media (max-width: 768px) {
-  .jb-main-slide { padding: 20px; }
-  .jb-video-play-btn { width: 58px; height: 58px; }
-  .jb-video-play-btn svg { width: 22px; height: 22px; }
-  .jb-thumb-nav { width: 36px; height: 36px; }
-  .jb-zoom-nav { width: 44px; height: 44px; }
-  .jb-zoom-prev { left: 10px; }
-  .jb-zoom-next { right: 10px; }
+  .jb-main-slide {
+    padding: 20px;
+  }
+
+  .jb-video-play-btn {
+    width: 58px;
+    height: 58px;
+  }
+
+  .jb-video-play-btn svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .jb-thumb-nav {
+    width: 36px;
+    height: 36px;
+  }
+
+  .jb-zoom-nav {
+    width: 44px;
+    height: 44px;
+  }
+
+  .jb-zoom-prev {
+    left: 10px;
+  }
+
+  .jb-zoom-next {
+    right: 10px;
+  }
 }
 
 /* 🖱️ در موبایل/تبلت، هاور زوم غیرفعال */
-@media (hover: none), (pointer: coarse) {
+@media (hover: none),
+(pointer: coarse) {
   .jb-main-img:hover {
     transform: none !important;
   }
+
   .jb-zoom-hint {
     display: none;
   }

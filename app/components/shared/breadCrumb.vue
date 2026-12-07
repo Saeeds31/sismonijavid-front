@@ -61,7 +61,7 @@ defineProps({
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   padding: 10px 16px;
   background: rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(10px);

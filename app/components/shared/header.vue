@@ -77,7 +77,7 @@
               @click="openCartSidebar"
               aria-label="سبد خرید"
             >
-              <img src="/icons/bag.svg" class="w-5 h-5" />
+              <img src="/icons/bag.svg" class="w-5 h-5 invert-[1] scale-150" />
               <span v-if="cartItemsCount > 0" class="jb-cart-badge">
                 {{ cartItemsCount }}
               </span>
